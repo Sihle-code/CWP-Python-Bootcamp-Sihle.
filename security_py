@@ -1,0 +1,25 @@
+# Smart Security System
+has_password = False  # knows_password
+has_keycard = True
+is_admin = True
+new_user = True
+
+# Grant if (keycard AND password) OR admin
+if (has_keycard and has_password) or is_admin:
+    print('Access granted')
+else:  # Removed wrong elif
+    print('\n1. Password + keycard')
+    print('\n2. Admin')
+    print('\n3. New user')
+
+choice = input('Choose: ')
+
+if choice == '1' and has_password and has_keycard:
+    print('Access granted, proceed')
+elif choice == '2' and is_admin:
+    print('Hello Administrator, proceed')
+elif choice == '3' and new_user:
+    print('New user setup')  # Added
+else:  # Fixed: now catches "1" fail, invalid choices
+    print('Contact facilitator for inquiries')
+    
